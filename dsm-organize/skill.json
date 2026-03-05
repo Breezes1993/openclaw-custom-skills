@@ -1,0 +1,32 @@
+{
+  "name": "dsm-organize",
+  "description": "Automates file organization and transfer tasks on Synology DSM via WebDAV.",
+  "parameters": {
+    "dsm_host": {
+      "type": "string",
+      "description": "DSM WebDAV host (e.g., 192.168.3.199:50005). Can be set in openclaw.json skill config.",
+      "optional": true
+    },
+    "dsm_user": {
+      "type": "string",
+      "description": "DSM WebDAV username. Can be set in openclaw.json skill config.",
+      "optional": true
+    },
+    "dsm_pass": {
+      "type": "string",
+      "description": "DSM WebDAV password. Strongly recommended to use 1Password or environment variable.",
+      "required": true
+    },
+    "dsm_source_path": {
+      "type": "string",
+      "description": "Source path on DSM (e.g., /Download/complete/)"
+    },
+    "local_dest_base_path": {
+      "type": "string",
+      "description": "Base destination path on the local machine (e.g., /Volumes/2T/docker/Jellyfin/)"
+    }
+  },
+  "scripts": {
+    "run": "run.py"
+  }
+}
